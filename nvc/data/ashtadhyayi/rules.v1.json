@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "title": "Aṣṭādhyāyī foundational rule registry",
+  "language_scope": "laukika",
+  "status_policy": "The status field records evidence and implementation maturity. Presence in this file does not mean a rule is executable.",
+  "rules": [
+    {
+      "schema_version": 1,
+      "id": "1.1.1",
+      "sutra": {
+        "adhyaya": 1,
+        "pada": 1,
+        "number": 1
+      },
+      "text": "वृद्धिरादैच्",
+      "transliteration": "vṛddhir ādaic",
+      "translation": "आ, ऐ, औ को वृद्धि-संज्ञा होती है।",
+      "scope": {
+        "language_stage": "laukika",
+        "domains": [
+          "saṃjñā",
+          "phonology"
+        ],
+        "adhikara": []
+      },
+      "anuvritti": [],
+      "conditions": [
+        {
+          "kind": "context",
+          "expression": "वृद्धि-संज्ञा के विधान का प्रसंग",
+          "note": "सूत्र का संज्ञा-विधान; वास्तविक प्रयोज्यता और प्रसंग-सीमा की समीक्षा शेष है।"
+        }
+      ],
+      "operation": {
+        "kind": "designation",
+        "target": "आ, ऐ, औ",
+        "description": "वृद्धि-संज्ञा प्रदान करना; यह रिकॉर्ड अभी केवल संज्ञा-विधान का संरचित वर्णन है।"
+      },
+      "precedence": {
+        "paribhasha_refs": [],
+        "notes": "असिद्ध/बाधा तथा अन्य परिभाषाओं के साथ interaction अभी निर्दिष्ट नहीं।"
+      },
+      "exceptions": [],
+      "source": {
+        "edition": "पाणिनीय अष्टाध्यायी, सूत्र १.१.१",
+        "verified_by": "प्रारंभिक पाठ-प्रविष्टि; संस्करण/पृष्ठ सत्यापन लंबित"
+      },
+      "status": "transcribed_unverified",
+      "tests": [],
+      "notes": [
+        "Implementation से पहले अधिकृत पाठ-संस्करण और भाष्य के अनुसार पाठ व व्याख्या सत्यापित करें।"
+      ]
+    },
+    {
+      "schema_version": 1,
+      "id": "1.1.2",
+      "sutra": {
+        "adhyaya": 1,
+        "pada": 1,
+        "number": 2
+      },
+      "text": "अदेङ् गुणः",
+      "transliteration": "adeṅ guṇaḥ",
+      "translation": "अत् तथा एङ् वर्णों को गुण-संज्ञा होती है।",
+      "scope": {
+        "language_stage": "laukika",
+        "domains": [
+          "saṃjñā",
+          "phonology"
+        ],
+        "adhikara": []
+      },
+      "anuvritti": [],
+      "conditions": [
+        {
+          "kind": "context",
+          "expression": "गुण-संज्ञा के विधान का प्रसंग",
+          "note": "सूत्र का संज्ञा-विधान; प्रत्याहार-विस्तार और व्याख्या की समीक्षा शेष है।"
+        }
+      ],
+      "operation": {
+        "kind": "designation",
+        "target": "अत् तथा एङ् वर्ण-समूह",
+        "description": "गुण-संज्ञा प्रदान करना; प्रत्याहार को शिवसूत्र registry से resolve करना प्रस्तावित है, अभी wired नहीं।"
+      },
+      "precedence": {
+        "paribhasha_refs": [],
+        "notes": "अन्य संज्ञा/परिभाषा नियमों के साथ interaction अभी निर्दिष्ट नहीं।"
+      },
+      "exceptions": [],
+      "source": {
+        "edition": "पाणिनीय अष्टाध्यायी, सूत्र १.१.२",
+        "verified_by": "प्रारंभिक पाठ-प्रविष्टि; संस्करण/पृष्ठ सत्यापन लंबित"
+      },
+      "status": "transcribed_unverified",
+      "tests": [],
+      "notes": [
+        "Implementation से पहले अधिकृत पाठ-संस्करण और भाष्य के अनुसार पाठ व व्याख्या सत्यापित करें।"
+      ]
+    }
+  ]
+}

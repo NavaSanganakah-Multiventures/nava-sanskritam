@@ -1,0 +1,243 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://navasanganakah.com/schemas/ashtadhyayi-rule.schema.json",
+  "title": "Nava Sanskritam Aṣṭādhyāyī Rule",
+  "description": "Structured source and semantic record for one Pāṇinian rule. A record is not executable until its semantics and tests are reviewed.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "id",
+    "sutra",
+    "text",
+    "scope",
+    "conditions",
+    "operation",
+    "precedence",
+    "status"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[1-8]\\.[1-4]\\.[1-9][0-9]*$"
+    },
+    "sutra": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "adhyaya",
+        "pada",
+        "number"
+      ],
+      "properties": {
+        "adhyaya": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 8
+        },
+        "pada": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4
+        },
+        "number": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "text": {
+      "type": "string",
+      "minLength": 1
+    },
+    "transliteration": {
+      "type": "string"
+    },
+    "translation": {
+      "type": "string"
+    },
+    "scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "language_stage",
+        "domains"
+      ],
+      "properties": {
+        "language_stage": {
+          "enum": [
+            "laukika",
+            "vaidika",
+            "both",
+            "unspecified"
+          ]
+        },
+        "domains": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "adhikara": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "anuvritti": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "from_sutra",
+          "term"
+        ],
+        "properties": {
+          "from_sutra": {
+            "type": "string",
+            "pattern": "^[1-8]\\.[1-4]\\.[1-9][0-9]*$"
+          },
+          "term": {
+            "type": "string"
+          },
+          "interpretation_note": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "conditions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "kind",
+          "expression"
+        ],
+        "properties": {
+          "kind": {
+            "enum": [
+              "phonological",
+              "morphological",
+              "syntactic",
+              "semantic",
+              "context",
+              "exception"
+            ]
+          },
+          "expression": {
+            "type": "string"
+          },
+          "note": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "operation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "target",
+        "description"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "designation",
+            "substitution",
+            "augmentation",
+            "deletion",
+            "blocking",
+            "interpretation",
+            "other",
+            "unresolved"
+          ]
+        },
+        "target": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "implementation_ref": {
+          "type": "string"
+        }
+      }
+    },
+    "precedence": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "paribhasha_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "conflict_group": {
+          "type": "string"
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    },
+    "exceptions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "edition": {
+          "type": "string"
+        },
+        "page": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "verified_by": {
+          "type": "string"
+        }
+      }
+    },
+    "status": {
+      "enum": [
+        "transcribed_unverified",
+        "text_verified",
+        "interpretation_reviewed",
+        "testable",
+        "implemented",
+        "regression_verified"
+      ]
+    },
+    "tests": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "notes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}
