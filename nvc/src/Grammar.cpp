@@ -84,7 +84,7 @@ std::u32string Grammar::resolvePratyahara(const std::string& name) {
             if (!collecting && sound == start) {
                 collecting = true;
             }
-            if (collecting) {
+            if (collecting && result.find(sound) == std::u32string::npos) {
                 result.push_back(sound);
             }
         }
