@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "title": "Māheśvara (Śiva) Sūtra catalog",
+  "language_scope": "classical_sanskrit_foundation",
+  "notes": [
+    "Entries preserve the traditional fourteen-sutra order.",
+    "sounds contains the phonemes before the final anubandha; it_marker records that anubandha separately.",
+    "This catalog is source data only. It does not claim to implement all pratyahara, it-samjna, or Ashtadhyayi rule semantics."
+  ],
+  "sutras": [
+    { "number": 1, "text": "अइउण्", "sounds": ["अ", "इ", "उ"], "it_marker": "ण्" },
+    { "number": 2, "text": "ऋलृक्", "sounds": ["ऋ", "लृ"], "it_marker": "क्" },
+    { "number": 3, "text": "एओङ्", "sounds": ["ए", "ओ"], "it_marker": "ङ्" },
+    { "number": 4, "text": "ऐऔच्", "sounds": ["ऐ", "औ"], "it_marker": "च्" },
+    { "number": 5, "text": "हयवरट्", "sounds": ["ह", "य", "व", "र"], "it_marker": "ट्" },
+    { "number": 6, "text": "लण्", "sounds": ["ल"], "it_marker": "ण्" },
+    { "number": 7, "text": "ञमङणनम्", "sounds": ["ञ", "म", "ङ", "ण", "न"], "it_marker": "म्" },
+    { "number": 8, "text": "झभञ्", "sounds": ["झ", "भ"], "it_marker": "ञ्" },
+    { "number": 9, "text": "घढधष्", "sounds": ["घ", "ढ", "ध"], "it_marker": "ष्" },
+    { "number": 10, "text": "जबगडदश्", "sounds": ["ज", "ब", "ग", "ड", "द"], "it_marker": "श्" },
+    { "number": 11, "text": "खफछठथचटतव्", "sounds": ["ख", "फ", "छ", "ठ", "थ", "च", "ट", "त"], "it_marker": "व्" },
+    { "number": 12, "text": "कपय्", "sounds": ["क", "प"], "it_marker": "य्" },
+    { "number": 13, "text": "शषसर्", "sounds": ["श", "ष", "स"], "it_marker": "र्" },
+    { "number": 14, "text": "हल्", "sounds": ["ह"], "it_marker": "ल्" }
+  ]
+}
