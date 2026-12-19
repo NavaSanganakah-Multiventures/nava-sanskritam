@@ -55,43 +55,50 @@ std::u32string Grammar::applyVikarana(std::u32string root, Gana g) {
 }
 
 std::u32string Grammar::resolvePratyahara(const std::string& name) {
-    std::u32string u32name = toUtf32(name);
-    if (u32name.length() < 2) return U"";
+    const std::u32string u32name = toUtf32(name);
 
-    char32_t start = u32name[0];
-    char32_t endIt = u32name[1];
+    // A pratyahara consists of its initial sound followed by an it-marker.
+    // In Devanagari UTF-32, a consonant with virama is represented by two
+    // code points (for example, च् = U'च' + U'्').
+    constexpr char32_t virama = U'्';
+    if (u32name.size() < 3 || u32name.back() != virama) {
+        return U"";
+    }
 
+    const char32_t start = u32name.front();
+    const char32_t endIt = u32name[u32name.size() - 2];
     std::u32string result;
     bool collecting = false;
 
     for (const auto& sutra : shivaSutras) {
-        for (size_t i = 0; i < sutra.length(); ++i) {
-            char32_t c = sutra[i];
-            
-            // Check if this sutra ends with the target 'it' marker
-            if (sutra.back() == endIt) {
-                // If it ends here, collect up to the last character and stop
-                if (collecting) {
-                   for(size_t j=0; j < sutra.length() -1; ++j) {
-                       char32_t sj = sutra[j];
-                       if (sj == start || collecting) {
-                           collecting = true;
-                           if (sj != start || result.find(sj) == std::u32string::npos) result += sj;
-                       }
-                   }
-                   return result;
-                }
-            }
+        // The final consonant + virama in each Shiva Sutra is its anubandha.
+        if (sutra.size() < 3 || sutra.back() != virama) {
+            continue;
+        }
 
-            if (c == start) collecting = true;
-            if (collecting && i < sutra.length() - 1) { // Skip 'it' markers
-                if (result.find(c) == std::u32string::npos) {
-                    result += c;
-                }
+        const char32_t sutraIt = sutra[sutra.size() - 2];
+        const size_t soundCount = sutra.size() - 2;
+
+        for (size_t i = 0; i < soundCount; ++i) {
+            const char32_t sound = sutra[i];
+            if (!collecting && sound == start) {
+                collecting = true;
+            }
+            if (collecting && result.find(sound) == std::u32string::npos) {
+                result.push_back(sound);
             }
         }
+
+        // An it-marker terminates the pratyahara after the sounds of
+        // the sutra in which that marker occurs.
+        if (collecting && sutraIt == endIt) {
+            return result;
+        }
     }
-    return result;
+
+    // Unknown start sounds and markers must not silently produce a
+    // partial character class.
+    return U"";
 }
 
 bool Grammar::isInPratyahara(char32_t c, const std::string& name) {

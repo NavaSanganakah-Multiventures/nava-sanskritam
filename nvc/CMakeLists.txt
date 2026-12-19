@@ -1,6 +1,15 @@
 cmake_minimum_required(VERSION 3.20)
 project(nvc CXX C)
 
+include(CTest)
+if(BUILD_TESTING)
+    add_executable(nvc_grammar_tests
+        ${CMAKE_CURRENT_SOURCE_DIR}/tests/pratyahara_tests.cpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/src/Grammar.cpp)
+    target_include_directories(nvc_grammar_tests PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/include)
+    add_test(NAME nvc_pratyahara_tests COMMAND nvc_grammar_tests)
+endif()
+
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
